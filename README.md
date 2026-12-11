@@ -26,16 +26,12 @@ The project aims to demonstrate practical SQL querying, relational database mana
 
 ```text
 microsoft-worldwideimporters-analytics/
-│
 ├── sql/
 │   ├── exploration/
 │   ├── analysis/
 │   └── reporting/
-│
 ├── powerbi/
-│
 ├── documentation/
-│
 └── README.md
 ```
 
