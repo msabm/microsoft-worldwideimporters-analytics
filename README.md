@@ -37,7 +37,7 @@ microsoft-worldwideimporters-analytics/
 
 ## Project Status
 
-**In Progress** — Database exploration and SQL development.
+**In Progress** — Database exploration and SQL development after setting up SSMS and Database.
 
 ## Learning Goals
 
