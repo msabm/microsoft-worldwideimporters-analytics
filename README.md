@@ -74,6 +74,7 @@ microsoft-worldwideimporters-analytics/
 - [x] Initial database structure and metadata exploration.
 - [x] Identification of primary and foreign key relationships.
 - [x] First customer order-volume analysis using SQL joins and aggregation.
+- [x] Initial customer data profiling, including uniqueness, category distribution, and missing-value checks.
 
 ## Project Roadmap
 
