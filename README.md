@@ -6,7 +6,7 @@ TradeFlow is a SQL-focused business analytics project built using Microsoft's Wi
 
 The project explores the operational database of a wholesale business, using Microsoft SQL Server and T-SQL to investigate commercial operations, customer behaviour, sales performance, purchasing activity, and inventory management.
 
-The goal is to demonstrate practical relational database knowledge, structured SQL development, data exploration, and the ability to translate business data into meaningful insights.
+The goal is to demonstrate practical relational database knowledge, structured SQL development, data exploration, and the ability to translate business data into meaningful commercial insights.
 
 ## Project Objectives
 
@@ -42,9 +42,10 @@ Initial exploration identified four main business schemas:
 | Warehouse | 14 | Products and inventory |
 | **Total** | **48** | |
 
-The table counts include archive tables.
+*Table counts include archive tables.*
 
-Initial database investigation has also covered:
+Initial database investigation has covered:
+
 - Database schemas and table structures.
 - Column names, data types, and nullability.
 - Primary key definitions.
@@ -58,7 +59,8 @@ microsoft-worldwideimporters-analytics/
 ├── sql/
 │   ├── exploration/
 │   │   ├── 01_database_exploration.sql
-│   │   └── 02_sales_data_profiling.sql
+│   │   ├── 02_sales_data_profiling.sql
+│   │   └── 03_customer_data_profiling.sql
 │   ├── analysis/
 │   │   └── 01_customer_order_analysis.sql
 │   └── reporting/
@@ -73,16 +75,17 @@ microsoft-worldwideimporters-analytics/
 - [x] WideWorldImporters database restoration.
 - [x] Initial database structure and metadata exploration.
 - [x] Identification of primary and foreign key relationships.
-- [x] First customer order-volume analysis using SQL joins and aggregation.
-- [x] Initial customer data profiling, including uniqueness, category distribution, and missing-value checks.
+- [x] Initial customer order-volume analysis using SQL joins and aggregation.
+- [x] Customer data profiling covering record counts, category distribution, and missing-value checks.
 
-## Project Roadmap
+## Upcoming Work
 
-1. **Database exploration:** Understand the available data, structure, and relationships.
-2. **Data profiling:** Investigate actual records, data quality, and distributions.
-3. **SQL analysis:** Develop increasingly advanced queries for commercial business questions.
-4. **Business intelligence:** Prepare reporting datasets and develop Power BI dashboards.
-5. **Documentation:** Record analytical findings, business insights, and technical decisions.
+- [ ] Investigate the sales process and relationships between orders, order lines, invoices, and stock items.
+- [ ] Profile sales-related tables and validate their data.
+- [ ] Analyse product-level sales performance and revenue.
+- [ ] Develop more advanced SQL queries using CTEs and window functions.
+- [ ] Prepare reporting-ready datasets.
+- [ ] Develop a Power BI dashboard.
 
 ## Learning Goals
 
@@ -90,4 +93,4 @@ This project focuses on developing strong practical SQL skills and a deeper unde
 
 Rather than relying on predefined analytical datasets, the emphasis is on independently exploring an unfamiliar database, understanding how its tables connect, validating data, and building reliable business analysis from the ground up.
 
-**Project Status:** In Progress — Database exploration and SQL development.
+**Project Status:** In Progress — Database exploration, customer profiling, and SQL analysis.
