@@ -93,4 +93,8 @@ This project focuses on developing strong practical SQL skills and a deeper unde
 
 Rather than relying on predefined analytical datasets, the emphasis is on independently exploring an unfamiliar database, understanding how its tables connect, validating data, and building reliable business analysis from the ground up.
 
+## Development Approach
+
+Each analysis begins with database exploration and data validation before business queries are developed. SQL scripts are organised by purpose to keep the project reproducible, maintainable, and easy to extend.
+
 **Project Status:** In Progress — Database exploration, customer profiling, and SQL analysis.
