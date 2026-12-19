@@ -60,9 +60,11 @@ microsoft-worldwideimporters-analytics/
 │   ├── exploration/
 │   │   ├── 01_database_exploration.sql
 │   │   ├── 02_sales_data_profiling.sql
-│   │   └── 03_customer_data_profiling.sql
+│   │   ├── 03_customer_data_profiling.sql
+│   │   └── 04_table_row_counts
 │   ├── analysis/
-│   │   └── 01_customer_order_analysis.sql
+│   │   ├── 01_customer_order_analysis.sql
+│   │   └── 02_order_invoice_reconciliation.sql
 │   └── reporting/
 ├── powerbi/
 ├── documentation/
