@@ -44,3 +44,41 @@ FROM Sales.Orders AS o
 LEFT JOIN Sales.Invoices AS i
 	ON o.OrderID = i.OrderID;
 -- inconsistent number of orders in Orders and Invoices tables
+
+
+-- Checking for certain columns to exist
+SELECT COLUMN_NAME,
+	DATA_TYPE,
+	IS_NULLABLE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'Sales' AND TABLE_NAME = 'Orders'
+ORDER BY ORDINAL_POSITION;
+GO
+
+
+-- Profiling unmatched orders
+SELECT COUNT(*) AS UninvoicedOrders,
+	SUM(CASE WHEN PickingCompletedWhen IS NULL THEN 1
+		ELSE 0 END) AS NotPicked,
+	SUM(CASE WHEN PickingCompletedWhen IS NOT NULL THEN 1
+		ELSE 0 END) AS PickingCompleted
+FROM Sales.Orders AS o
+WHERE NOT EXISTS(
+	SELECT 1
+	FROM Sales.Invoices AS i
+	WHERE i.OrderID = o.OrderID);
+-- all these uninvoiced orders have not been picked yet
+
+
+-- Investigating order dates to see if unmatched orders are from a particular time
+SELECT YEAR(o.OrderDate) AS OrderYear,
+	COUNT(*) AS UninvoicedOrders
+FROM Sales.Orders AS o
+WHERE NOT EXISTS(
+	SELECT 1
+	FROM Sales.Invoices AS i
+	WHERE i.OrderID = o.OrderID
+	)
+GROUP BY YEAR(o.OrderDate)
+ORDER BY OrderYear;
+-- the uninvoiced orders are spread over 4 years

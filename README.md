@@ -81,11 +81,12 @@ microsoft-worldwideimporters-analytics/
 - [x] Customer data profiling covering record counts, category distribution, and missing-value checks.
 - [x] Order-to-invoice reconciliation using SQL joins and aggregation.
 - [x] Identified 3,085 orders without associated invoices (4.19% of total orders).
+- [x] Checked for orders associated with multiple invoices; no such cases were found.
+- [x] Found that all 3,085 uninvoiced orders have a NULL value in PickingCompletedWhen.
 - [x] Investigated order uniqueness and invoice relationships.
 
 ## Upcoming Work
 
-- [ ] Investigate the operational status of orders without invoices.
 - [ ] Analyse product-level sales performance and revenue.
 - [ ] Investigate the sales process and relationships between orders, order lines, invoices, and stock items.
 - [ ] Profile sales-related tables and validate their data.
