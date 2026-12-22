@@ -61,7 +61,7 @@ microsoft-worldwideimporters-analytics/
 │   │   ├── 01_database_exploration.sql
 │   │   ├── 02_sales_data_profiling.sql
 │   │   ├── 03_customer_data_profiling.sql
-│   │   └── 04_table_row_counts
+│   │   └── 04_table_row_counts.sql
 │   ├── analysis/
 │   │   ├── 01_customer_order_analysis.sql
 │   │   └── 02_order_invoice_reconciliation.sql
@@ -80,17 +80,38 @@ microsoft-worldwideimporters-analytics/
 - [x] Initial customer order-volume analysis using SQL joins and aggregation.
 - [x] Customer data profiling covering record counts, category distribution, and missing-value checks.
 - [x] Order-to-invoice reconciliation using SQL joins and aggregation.
-- [x] Identified 3,085 orders without associated invoices (4.19% of total orders).
+- [x] Identified 3,085 orders without associated invoices, representing 4.19% of all orders.
 - [x] Checked for orders associated with multiple invoices; no such cases were found.
-- [x] Found that all 3,085 uninvoiced orders have a NULL value in PickingCompletedWhen.
-- [x] Investigated order uniqueness and invoice relationships.
+- [x] Found that all 3,085 uninvoiced orders have a NULL value in `PickingCompletedWhen`.
+- [x] Investigated the yearly distribution of uninvoiced orders.
+
+### Order-to-Invoice Reconciliation: Key Findings
+
+| Metric | Result |
+|---|---:|
+| Total orders | 73,595 |
+| Orders with invoices | 70,510 |
+| Orders without invoices | 3,085 |
+| Invoiced order percentage | 95.81% |
+
+**Uninvoiced orders by year:**
+
+| Year | Uninvoiced Orders |
+|---|---:|
+| 2013 | 438 |
+| 2014 | 786 |
+| 2015 | 1,204 |
+| 2016 | 657 |
+| **Total** | **3,085** |
+
+All identified uninvoiced orders had a NULL `PickingCompletedWhen` value. The underlying reason for this pattern remains under investigation.
 
 ## Upcoming Work
 
+- [ ] Investigate why uninvoiced orders have not reached picking completion.
 - [ ] Analyse product-level sales performance and revenue.
-- [ ] Investigate the sales process and relationships between orders, order lines, invoices, and stock items.
+- [ ] Investigate relationships between orders, order lines, invoices, and stock items.
 - [ ] Profile sales-related tables and validate their data.
-- [ ] Analyse product-level sales performance and revenue.
 - [ ] Develop more advanced SQL queries using CTEs and window functions.
 - [ ] Prepare reporting-ready datasets.
 - [ ] Develop a Power BI dashboard.
