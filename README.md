@@ -129,4 +129,4 @@ Each analysis begins with database exploration and data validation before busine
 **Project Status:** In Progress — Database exploration, customer profiling, and SQL analysis. 
 
 
-Merry Christmas!
+Merry Christmas, Everyone!!
