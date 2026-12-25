@@ -127,6 +127,3 @@ Rather than relying on predefined analytical datasets, the emphasis is on indepe
 Each analysis begins with database exploration and data validation before business queries are developed. SQL scripts are organised by purpose to keep the project reproducible, maintainable, and easy to extend.
 
 **Project Status:** In Progress — Database exploration, customer profiling, and SQL analysis. 
-
-
-Merry Christmas, Everyone!!
