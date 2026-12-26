@@ -82,3 +82,30 @@ WHERE NOT EXISTS(
 GROUP BY YEAR(o.OrderDate)
 ORDER BY OrderYear;
 -- the uninvoiced orders are spread over 4 years
+
+
+-- Percentage of uninvoiced orders as a whole dataset
+SELECT COUNT(*) AS TotalOrders,
+	SUM(CASE WHEN i.OrderID IS NULL THEN 1 
+	ELSE 0 END) AS UninvoicedOrders,
+	CAST(SUM(CASE WHEN i.OrderID IS NULL THEN 1.0 
+	ELSE 0 END) * 100.00 / COUNT(*) AS DECIMAL(5, 2)) AS UninvoicedOrderPercentage
+FROM Sales.Orders AS o
+LEFT JOIN Sales.Invoices AS i
+	ON o.OrderID = i.OrderID;
+
+
+-- Percentage of uninvoiced orders per year
+SELECT YEAR(o.OrderDate) AS OrderYear,
+    COUNT(*) AS TotalOrders,
+    SUM(CASE WHEN i.OrderID IS NULL THEN 1
+        ELSE 0 END) AS UninvoicedOrders,
+    CAST(SUM(CASE
+            WHEN i.OrderID IS NULL THEN 1.0
+            ELSE 0 END) * 100.0 / COUNT(*)
+        AS DECIMAL(5, 2)) AS UninvoicedPercentage
+FROM Sales.Orders AS o
+LEFT JOIN Sales.Invoices AS i
+    ON o.OrderID = i.OrderID
+GROUP BY YEAR(o.OrderDate)
+ORDER BY OrderYear;
