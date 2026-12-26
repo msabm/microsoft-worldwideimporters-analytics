@@ -96,15 +96,17 @@ microsoft-worldwideimporters-analytics/
 
 **Uninvoiced orders by year:**
 
-| Year | Uninvoiced Orders |
-|---|---:|
-| 2013 | 438 |
-| 2014 | 786 |
-| 2015 | 1,204 |
-| 2016 | 657 |
-| **Total** | **3,085** |
+**Uninvoiced orders by year:**
 
-All identified uninvoiced orders had a NULL `PickingCompletedWhen` value. The underlying reason for this pattern remains under investigation.
+| Year | Total Orders | Uninvoiced Orders | Uninvoiced % |
+|---|---:|---:|---:|
+| 2013 | 19,450 | 438 | 2.25% |
+| 2014 | 21,199 | 786 | 3.71% |
+| 2015 | 23,329 | 1,204 | 5.16% |
+| 2016 | 9,617 | 657 | 6.83% |
+| **Total** | **73,595** | **3,085** | **4.19%** |
+
+The proportion of uninvoiced orders increased across the four years, from 2.25% in 2013 to 6.83% in 2016.
 
 ## Upcoming Work
 
