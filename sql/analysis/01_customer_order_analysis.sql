@@ -14,7 +14,6 @@ LEFT JOIN Sales.Orders o
     ON c.CustomerID = o.CustomerID
 GROUP BY c.CustomerID, c.CustomerName
 ORDER BY TotalOrders DESC;
-GO
 
 
 -- Customers that never placed an order
@@ -24,3 +23,15 @@ LEFT JOIN Sales.Orders o
     ON c.CustomerID = o.CustomerID
 WHERE o.CustomerID IS NULL;
 -- there are no customers in the database that have never placed an order
+
+
+-- Extracting customers with over 100 orders
+SELECT c.CustomerID,
+    c.CustomerName,
+    COUNT(*) AS TotalOrders
+FROM Sales.Customers c
+LEFT JOIN Sales.Orders o
+    ON c.CustomerID = o.CustomerID
+GROUP BY c.CustomerID, c.CustomerName
+HAVING COUNT(*) > 100
+ORDER BY TotalOrders DESC;
