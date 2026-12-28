@@ -1,0 +1,31 @@
+/*
+Understanding product revenue and profits
+*/
+
+USE WideWorldImporters;
+GO
+
+
+-- Finding revenue for each product
+SELECT TOP(10) il.StockItemID AS ProductCode,
+	si.StockItemName AS ProductName,
+	SUM(il.Quantity) AS UnitsSold,
+	SUM(il.ExtendedPrice) AS TotalRevenue
+FROM Sales.InvoiceLines il
+INNER JOIN Warehouse.StockItems si
+	ON il.StockItemID = si.StockItemID
+GROUP BY il.StockItemID, si.StockItemName
+ORDER BY TotalRevenue DESC;
+
+
+-- Finding profit for each product
+SELECT TOP(10) il.StockItemID AS ProductCode,
+	si.StockItemName AS ProductName,
+	SUM(il.Quantity) AS UnitsSold,
+	ROUND(SUM(il.ExtendedPrice) / 1000000.0, 2) AS 'TotalRevenue (m)',
+	ROUND(SUM(il.LineProfit) / 1000000.0, 2) AS 'TotalProfit (m)'
+FROM Sales.InvoiceLines il
+INNER JOIN Warehouse.StockItems si
+	ON il.StockItemID = si.StockItemID
+GROUP BY il.StockItemID, si.StockItemName
+ORDER BY SUM(il.LineProfit) DESC;

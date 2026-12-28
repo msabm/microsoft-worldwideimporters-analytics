@@ -64,7 +64,8 @@ microsoft-worldwideimporters-analytics/
 │   │   └── 04_table_row_counts.sql
 │   ├── analysis/
 │   │   ├── 01_customer_order_analysis.sql
-│   │   └── 02_order_invoice_reconciliation.sql
+│   │   ├── 02_order_invoice_reconciliation.sql
+│   │   └── 03_product_performance_analysis.sql
 │   └── reporting/
 ├── powerbi/
 ├── documentation/
