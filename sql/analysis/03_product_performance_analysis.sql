@@ -44,3 +44,26 @@ INNER JOIN Warehouse.StockItems si
 GROUP BY il.StockItemID, si.StockItemName
 ORDER BY [ProfitMargin %] DESC;
 -- All items except the top 1 has same profit margin
+
+
+-- Investigating the case
+SELECT StockItemID,
+	Quantity,
+	UnitPrice,
+	ExtendedPrice,
+	LineProfit
+FROM Sales.InvoiceLines
+WHERE StockItemID IN (136, 120)
+ORDER BY StockItemID;
+
+
+-- Investigating pricing calculation
+SELECT TOP(10) StockItemID,
+	Quantity,
+	UnitPrice,
+	TaxRate,
+	TaxAmount,
+	ExtendedPrice,
+	LineProfit
+FROM Sales.InvoiceLines
+WHERE StockItemID = 120;
