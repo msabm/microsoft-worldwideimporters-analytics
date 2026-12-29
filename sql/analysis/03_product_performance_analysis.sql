@@ -29,3 +29,18 @@ INNER JOIN Warehouse.StockItems si
 	ON il.StockItemID = si.StockItemID
 GROUP BY il.StockItemID, si.StockItemName
 ORDER BY SUM(il.LineProfit) DESC;
+
+
+-- Adding profit margin
+SELECT TOP(10) il.StockItemID AS ProductCode,
+	si.StockItemName AS ProductName,
+	SUM(il.Quantity) AS UnitsSold,
+	ROUND(SUM(il.ExtendedPrice) / 1000000.0, 2) AS 'TotalRevenue (m)',
+	ROUND(SUM(il.LineProfit) / 1000000.0, 2) AS 'TotalProfit (m)',
+	ROUND(SUM(il.LineProfit) / NULLIF(SUM(ExtendedPrice), 0) * 100.0, 2) AS 'ProfitMargin %'
+FROM Sales.InvoiceLines il
+INNER JOIN Warehouse.StockItems si
+	ON il.StockItemID = si.StockItemID
+GROUP BY il.StockItemID, si.StockItemName
+ORDER BY [ProfitMargin %] DESC;
+-- All items except the top 1 has same profit margin
