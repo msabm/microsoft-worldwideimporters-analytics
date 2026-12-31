@@ -95,6 +95,19 @@ SELECT il.StockItemID as ProductCode,
 FROM Sales.InvoiceLines il
 INNER JOIN Warehouse.StockItems si
 	ON il.StockItemID = si.StockItemID
-WHERE il.StockItemID IN (142, 143, 144, 145, 146, 147)
+WHERE il.StockItemID IN (142, 143, 144, 145, 146, 147, 148, 149)
 GROUP BY il.StockItemID, si.StockItemName, si.RecommendedRetailPrice
-ORDER BY ProfitPerUnit DESC;
+ORDER BY il.StockItemID;
+
+
+-- Checking the stock item records and suppliers
+SELECT StockItemID,
+	StockItemName,
+	UnitPrice,
+	RecommendedRetailPrice,
+	TypicalWeightPerUnit,
+	SupplierID,
+	LeadTimeDays
+FROM Warehouse.StockItems
+WHERE StockItemID BETWEEN 142 AND 149
+ORDER BY StockItemID;
