@@ -65,7 +65,8 @@ microsoft-worldwideimporters-analytics/
 │   ├── analysis/
 │   │   ├── 01_customer_order_analysis.sql
 │   │   ├── 02_order_invoice_reconciliation.sql
-│   │   └── 03_product_performance_analysis.sql
+│   │   ├── 03_product_performance_analysis.sql
+│   │   └── 04_sales_trend_analysis.sql
 │   └── reporting/
 ├── powerbi/
 ├── documentation/
@@ -85,6 +86,12 @@ microsoft-worldwideimporters-analytics/
 - [x] Checked for orders associated with multiple invoices; no such cases were found.
 - [x] Found that all 3,085 uninvoiced orders have a NULL value in `PickingCompletedWhen`.
 - [x] Investigated the yearly distribution of uninvoiced orders.
+- [x] Analysed product-level sales performance, revenue, units sold, and total profit.
+- [x] Calculated product profit margins using revenue excluding tax.
+- [x] Investigated differences in recorded profitability across selected product categories.
+- [x] Started annual sales trend analysis using invoice data.
+- [x] Investigated invoice date coverage and confirmed that 2016 contains data only up to 31 May.
+- [x] Checked the `IsCreditNote` field and confirmed that no credit notes are present in the dataset.
 
 ### Order-to-Invoice Reconciliation: Key Findings
 
@@ -94,8 +101,6 @@ microsoft-worldwideimporters-analytics/
 | Orders with invoices | 70,510 |
 | Orders without invoices | 3,085 |
 | Invoiced order percentage | 95.81% |
-
-**Uninvoiced orders by year:**
 
 **Uninvoiced orders by year:**
 
@@ -109,13 +114,32 @@ microsoft-worldwideimporters-analytics/
 
 The proportion of uninvoiced orders increased across the four years, from 2.25% in 2013 to 6.83% in 2016.
 
+### Product Performance Analysis: Key Findings
+
+Product-level analysis has examined sales volumes, revenue excluding tax, total profit, and profit margins.
+
+The analysis highlighted differences between products in sales performance and recorded profitability, demonstrating why revenue alone is not sufficient to assess product performance.
+
+### Annual Sales Trend Analysis: Initial Findings
+
+Annual revenue was calculated using invoice line values, excluding tax.
+
+| Year | Revenue Excluding Tax |
+|---|---:|
+| 2013 | £45.71m |
+| 2014 | £49.93m |
+| 2015 | £53.99m |
+| 2016 | £22.63m |
+
+The dataset contains complete calendar years for 2013–2015, while 2016 only covers January to May. Therefore, direct annual comparisons involving 2016 would be misleading without adjusting for the different reporting periods.
+
 ## Upcoming Work
 
+- [ ] Compare January–May sales performance across all available years.
+- [ ] Investigate monthly sales patterns and seasonality.
+- [ ] Calculate year-on-year and month-on-month growth using CTEs and window functions.
 - [ ] Investigate why uninvoiced orders have not reached picking completion.
-- [ ] Analyse product-level sales performance and revenue.
-- [ ] Investigate relationships between orders, order lines, invoices, and stock items.
-- [ ] Profile sales-related tables and validate their data.
-- [ ] Develop more advanced SQL queries using CTEs and window functions.
+- [ ] Further investigate relationships between purchasing costs and product profitability.
 - [ ] Prepare reporting-ready datasets.
 - [ ] Develop a Power BI dashboard.
 
@@ -129,4 +153,4 @@ Rather than relying on predefined analytical datasets, the emphasis is on indepe
 
 Each analysis begins with database exploration and data validation before business queries are developed. SQL scripts are organised by purpose to keep the project reproducible, maintainable, and easy to extend.
 
-**Project Status:** In Progress — Database exploration, customer profiling, and SQL analysis. 
+**Project Status:** In Progress — Database exploration, customer profiling, product performance, and sales trend analysis.
